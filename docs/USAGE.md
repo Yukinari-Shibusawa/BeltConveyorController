@@ -2,19 +2,25 @@
 
 ## ビルド
 
-MarlinControllerが隣接ディレクトリにある場合:
+依存するMarlinControllerとEasyMachineLanguageは、CMakeの設定時にGitHubから自動で取得されます
+（初回はインターネット接続が必要です）。
 
 ```sh
 make build
 make test
 ```
 
-別の場所にある場合:
+手元のcheckoutを使いたい場合は、ディレクトリを指定します。
 
 ```sh
-cmake -S . -B build -DMARLIN_CONTROLLER_SOURCE_DIR=/path/to/Marlin/MarlinController
+cmake -S . -B build \
+  -DMARLIN_CONTROLLER_SOURCE_DIR=/path/to/MarlinController \
+  -DEASY_MACHINE_LANGUAGE_SOURCE_DIR=/path/to/EasyMachineLanguage
 cmake --build build
 ```
+
+取得するバージョンを固定したい場合は、`-DMARLIN_CONTROLLER_GIT_TAG=<ブランチ/タグ/コミット>`と
+`-DEASY_MACHINE_LANGUAGE_GIT_TAG=<ブランチ/タグ/コミット>`を指定します（既定は`main`）。
 
 `make install` はMarlinControllerと本アプリのライブラリ/ヘッダーを `./install/` に
 インストールします。インストール先は `make INSTALL_PREFIX=/path/to/prefix install` で
@@ -91,7 +97,7 @@ XZ平面の円は`G18`とG2/G3のI/Kオフセットを使います。ファー�
 ## FOR / IF
 
 ASM手順ファイルでは整数カウンターによる反復と条件分岐を使えます。構文解析と制御フローは
-隣接する独立プロジェクト[EasyMachineLanguage](../../EasyMachineLanguage/README.md)が担当し、
+独立したプロジェクト[EasyMachineLanguage](https://github.com/Yukinari-Shibusawa/EasyMachineLanguage)が担当し、
 ベルト固有命令の意味付けはBeltConveyorController側のホストが行います。
 
 ```text

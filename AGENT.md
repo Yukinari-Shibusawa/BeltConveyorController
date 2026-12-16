@@ -4,14 +4,14 @@
 
 This project describes and dry-runs motion sequences for multiple belt
 conveyors; explicit `--live` mode can execute single-axis motion through the
-neighboring MarlinController project. Bezier PATH remains dry-run only.
+MarlinController project (fetched automatically by CMake). Bezier PATH remains dry-run only.
 
 ## Development approach
 
 - Inspect existing code and clarify requirements before broad changes.
 - Keep parsing, motion planning, CLI, and tests separated by responsibility.
-- Keep generic FOR/IF parsing and interpretation in the sibling
-  `../EasyMachineLanguage/` project.
+- Keep generic FOR/IF parsing and interpretation in the separate
+  EasyMachineLanguage project (fetched automatically by CMake).
   Domain-specific instruction parsing and device behavior belong in a
   `easyml::ProgramHost` implementation in the consuming project.
 - Prefer RAII, clear ownership, and explicit error handling.
