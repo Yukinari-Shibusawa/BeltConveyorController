@@ -2,33 +2,61 @@ cmake_minimum_required(VERSION 3.16)
 
 project(BeltConveyorController LANGUAGES CXX)
 
-set(MARLIN_CONTROLLER_SOURCE_DIR
-    "${CMAKE_CURRENT_SOURCE_DIR}/../Marlin/MarlinController"
-    CACHE PATH "Path to the local MarlinController project")
-set(EASY_MACHINE_LANGUAGE_SOURCE_DIR
-    "${CMAKE_CURRENT_SOURCE_DIR}/../EasyMachineLanguage"
-    CACHE PATH "Path to the local EasyMachineLanguage project")
+# Dependencies are downloaded automatically with FetchContent.
+# To use local checkouts instead, set MARLIN_CONTROLLER_SOURCE_DIR and/or
+# EASY_MACHINE_LANGUAGE_SOURCE_DIR. To pin a version, set the *_GIT_TAG variables
+# to a branch, tag or commit hash.
+include(FetchContent)
 
-if(NOT EXISTS "${MARLIN_CONTROLLER_SOURCE_DIR}/CMakeLists.txt")
-    message(FATAL_ERROR
-        "MarlinController was not found at '${MARLIN_CONTROLLER_SOURCE_DIR}'. "
-        "Set MARLIN_CONTROLLER_SOURCE_DIR to its local project directory.")
+set(MARLIN_CONTROLLER_SOURCE_DIR "" CACHE PATH
+    "Use this local MarlinController checkout instead of downloading it")
+set(MARLIN_CONTROLLER_GIT_REPOSITORY
+    "https://github.com/Yukinari-Shibusawa/MarlinController.git" CACHE STRING
+    "Git repository to download MarlinController from")
+set(MARLIN_CONTROLLER_GIT_TAG "main" CACHE STRING
+    "Branch, tag or commit of MarlinController to download")
+
+set(EASY_MACHINE_LANGUAGE_SOURCE_DIR "" CACHE PATH
+    "Use this local EasyMachineLanguage checkout instead of downloading it")
+set(EASY_MACHINE_LANGUAGE_GIT_REPOSITORY
+    "https://github.com/Yukinari-Shibusawa/EasyMachineLanguage.git" CACHE STRING
+    "Git repository to download EasyMachineLanguage from")
+set(EASY_MACHINE_LANGUAGE_GIT_TAG "main" CACHE STRING
+    "Branch, tag or commit of EasyMachineLanguage to download")
+
+if(MARLIN_CONTROLLER_SOURCE_DIR)
+    if(NOT EXISTS "${MARLIN_CONTROLLER_SOURCE_DIR}/CMakeLists.txt")
+        message(FATAL_ERROR
+            "MarlinController was not found at '${MARLIN_CONTROLLER_SOURCE_DIR}'.")
+    endif()
+    add_subdirectory(
+        "${MARLIN_CONTROLLER_SOURCE_DIR}"
+        "${CMAKE_CURRENT_BINARY_DIR}/marlincontroller"
+    )
+else()
+    FetchContent_Declare(marlin_controller
+        GIT_REPOSITORY "${MARLIN_CONTROLLER_GIT_REPOSITORY}"
+        GIT_TAG        "${MARLIN_CONTROLLER_GIT_TAG}"
+    )
+    FetchContent_MakeAvailable(marlin_controller)
 endif()
 
-if(NOT EXISTS "${EASY_MACHINE_LANGUAGE_SOURCE_DIR}/CMakeLists.txt")
-    message(FATAL_ERROR
-        "EasyMachineLanguage was not found at '${EASY_MACHINE_LANGUAGE_SOURCE_DIR}'. "
-        "Set EASY_MACHINE_LANGUAGE_SOURCE_DIR to its project directory.")
+if(EASY_MACHINE_LANGUAGE_SOURCE_DIR)
+    if(NOT EXISTS "${EASY_MACHINE_LANGUAGE_SOURCE_DIR}/CMakeLists.txt")
+        message(FATAL_ERROR
+            "EasyMachineLanguage was not found at '${EASY_MACHINE_LANGUAGE_SOURCE_DIR}'.")
+    endif()
+    add_subdirectory(
+        "${EASY_MACHINE_LANGUAGE_SOURCE_DIR}"
+        "${CMAKE_CURRENT_BINARY_DIR}/easymachinelanguage"
+    )
+else()
+    FetchContent_Declare(easy_machine_language
+        GIT_REPOSITORY "${EASY_MACHINE_LANGUAGE_GIT_REPOSITORY}"
+        GIT_TAG        "${EASY_MACHINE_LANGUAGE_GIT_TAG}"
+    )
+    FetchContent_MakeAvailable(easy_machine_language)
 endif()
-
-add_subdirectory(
-    "${MARLIN_CONTROLLER_SOURCE_DIR}"
-    "${CMAKE_CURRENT_BINARY_DIR}/marlincontroller"
-)
-add_subdirectory(
-    "${EASY_MACHINE_LANGUAGE_SOURCE_DIR}"
-    "${CMAKE_CURRENT_BINARY_DIR}/easymachinelanguage"
-)
 
 add_library(beltcontroller_core
     src/BeltConveyorController.cpp

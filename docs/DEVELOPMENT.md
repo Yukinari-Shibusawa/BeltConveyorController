@@ -4,18 +4,22 @@
 
 - `include/` は公開API、`src/` は実装とCLI、`tests/` は単体テストです。
 - `beltcontroller_core` はベルト固有命令の解析、上限検証、軌道サンプリングを担当します。
-- `../EasyMachineLanguage/` は独立したC++17/CMakeプロジェクトで、汎用ASM構文
-  （FOR/IF、変数展開、検証と実行）を担当します。
+- [EasyMachineLanguage](https://github.com/Yukinari-Shibusawa/EasyMachineLanguage) は独立したC++17/CMakeプロジェクト（別リポジトリ）で、
+  汎用ASM構文（FOR/IF、変数展開、検証と実行）を担当します。
 - BeltConveyorControllerの `BeltProgramHost` は `easyml::ProgramHost` を継承し、
   ベルト固有命令、位置条件、シミュレーション/実機の動作を提供します。
-- CMakeは `../EasyMachineLanguage` と `../Marlin/MarlinController` を依存として取り込みます。
+- CMakeは EasyMachineLanguage と MarlinController を依存としてGitHubから自動取得します。
+  手元のcheckoutを使う場合は `-DEASY_MACHINE_LANGUAGE_SOURCE_DIR=<パス>` と
+  `-DMARLIN_CONTROLLER_SOURCE_DIR=<パス>` を指定します。
 
-EasyMachineLanguage単独のビルドとテスト:
+EasyMachineLanguage単独のビルドとテストは、そのリポジトリをcloneして行います。
 
 ```sh
-cmake -S ../EasyMachineLanguage -B ../EasyMachineLanguage/build
-cmake --build ../EasyMachineLanguage/build
-ctest --test-dir ../EasyMachineLanguage/build --output-on-failure
+git clone https://github.com/Yukinari-Shibusawa/EasyMachineLanguage.git
+cd EasyMachineLanguage
+cmake -S . -B build
+cmake --build build
+ctest --test-dir build --output-on-failure
 ```
 
 BeltConveyorController全体の `make test` はEasyMachineLanguageのテストも実行します。

@@ -9,16 +9,17 @@
 
 - コンベアの定義ファイル登録と対話CLIでの管理
 - ASM手順ファイルによる単軸移動、補間付き複数軸移動、XY/XZ円弧、待機、FOR反復、IF条件分岐
-- 汎用ASMエンジン[EasyMachineLanguage](../EasyMachineLanguage/README.md)と
-  モーションAPI[MarlinController](../Marlin/MarlinController/README.md)の利用
+- 汎用ASMエンジン[EasyMachineLanguage](https://github.com/Yukinari-Shibusawa/EasyMachineLanguage)と
+  モーションAPI[MarlinController](https://github.com/Yukinari-Shibusawa/MarlinController)の利用
 
 
 ## 必要環境
 
 - CMake 3.16以降
 - C++17対応コンパイラ
-- `../Marlin/MarlinController`および`../EasyMachineLanguage`
-  （別の場所にある場合はCMake変数で指定可能）
+- インターネット接続（初回のCMake設定時に、依存する
+  [MarlinController](https://github.com/Yukinari-Shibusawa/MarlinController)と
+  [EasyMachineLanguage](https://github.com/Yukinari-Shibusawa/EasyMachineLanguage)をGitHubから自動で取得します）
 - LinuxでMarlin実機を操作する場合はUSBシリアル接続
 
 ## ビルドとテスト
@@ -28,8 +29,11 @@ make build
 make test
 ```
 
-依存プロジェクトの場所を変更する場合は、CMakeの
-`MARLIN_CONTROLLER_SOURCE_DIR`と`EASY_MACHINE_LANGUAGE_SOURCE_DIR`を指定してください。
+依存プロジェクトは自動で取得されるため、事前に手動でcloneする必要はありません。
+手元のcheckoutを使う場合は、CMakeの`MARLIN_CONTROLLER_SOURCE_DIR`と
+`EASY_MACHINE_LANGUAGE_SOURCE_DIR`にそのパスを指定してください。取得するバージョンを
+固定する場合は`MARLIN_CONTROLLER_GIT_TAG`と`EASY_MACHINE_LANGUAGE_GIT_TAG`に
+ブランチ・タグ・コミットを指定します（既定は`main`）。
 
 ## クイックスタート
 
@@ -46,3 +50,15 @@ make test
 
 - [利用ガイド](docs/USAGE.md) — 定義/手順ファイル、ASM構文、曲線、CLI、実機運転
 - [開発ガイド](docs/DEVELOPMENT.md) — プロジェクト分担、ビルド、テスト、軌道計画
+
+## ライセンスと免責事項
+
+[MIT License](LICENSE)で公開しています。コピー、改変、再配布、商用利用は自由です。
+
+本ソフトウェアは現状有姿（AS IS）で提供され、動作・安全性・特定目的への適合性を含め、
+いかなる保証もありません。利用は**すべて利用者自身の責任**で行ってください。
+作者は、本ソフトウェアの利用または利用不能によって生じたいかなる損害（機器の破損、
+けが、火災、データの損失、第三者への損害などを含む）についても責任を負いません。
+
+モーターやポンプなどの実機を動かす場合は、可動範囲、配線、電源、非常停止を利用者自身で確認し、
+人や物に危害が及ばない環境で、低速・小さな動作から試してください。
