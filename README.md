@@ -1,64 +1,64 @@
 # BeltConveyorController
 
-## 概要
+**English** | [日本語](README.ja.md)
 
-複数のベルトコンベアを登録し、ASM風の動作手順を検証・実行するC++17アプリケーションです。
-既定の実行はドライランです。実機動作には`--live`と明示的な確認が必要です。
+## Overview
 
-## 主な機能
+A C++17 application that registers multiple belt conveyors, then validates and runs ASM-style motion sequences.
+It runs as a dry run by default. Moving real hardware requires `--live` and explicit confirmation.
 
-- コンベアの定義ファイル登録と対話CLIでの管理
-- ASM手順ファイルによる単軸移動、補間付き複数軸移動、XY/XZ円弧、待機、FOR反復、IF条件分岐
-- 汎用ASMエンジン[EasyMachineLanguage](https://github.com/Yukinari-Shibusawa/EasyMachineLanguage)と
-  モーションAPI[MarlinController](https://github.com/Yukinari-Shibusawa/MarlinController)の利用
+## Features
 
+- Conveyor registration through a definition file, and management from an interactive CLI
+- ASM sequence files with single-axis moves, interpolated multi-axis moves, XY/XZ arcs, waits, FOR loops and IF branches
+- Built on the general-purpose ASM engine [EasyMachineLanguage](https://github.com/Yukinari-Shibusawa/EasyMachineLanguage) and
+  the motion API [MarlinController](https://github.com/Yukinari-Shibusawa/MarlinController)
 
-## 必要環境
+## Requirements
 
-- CMake 3.16以降
-- C++17対応コンパイラ
-- インターネット接続（初回のCMake設定時に、依存する
-  [MarlinController](https://github.com/Yukinari-Shibusawa/MarlinController)と
-  [EasyMachineLanguage](https://github.com/Yukinari-Shibusawa/EasyMachineLanguage)をGitHubから自動で取得します）
-- LinuxでMarlin実機を操作する場合はUSBシリアル接続
+- CMake 3.16 or later
+- A C++17 compiler
+- Internet access (the first CMake configuration automatically fetches
+  [MarlinController](https://github.com/Yukinari-Shibusawa/MarlinController) and
+  [EasyMachineLanguage](https://github.com/Yukinari-Shibusawa/EasyMachineLanguage) from GitHub)
+- A USB serial connection, if you operate real Marlin hardware on Linux
 
-## ビルドとテスト
+## Build and test
 
 ```sh
 make build
 make test
 ```
 
-依存プロジェクトは自動で取得されるため、事前に手動でcloneする必要はありません。
-手元のcheckoutを使う場合は、CMakeの`MARLIN_CONTROLLER_SOURCE_DIR`と
-`EASY_MACHINE_LANGUAGE_SOURCE_DIR`にそのパスを指定してください。取得するバージョンを
-固定する場合は`MARLIN_CONTROLLER_GIT_TAG`と`EASY_MACHINE_LANGUAGE_GIT_TAG`に
-ブランチ・タグ・コミットを指定します（既定は`main`）。
+Dependencies are fetched automatically, so you do not need to clone them first. To use local checkouts, set the CMake
+variables `MARLIN_CONTROLLER_SOURCE_DIR` and `EASY_MACHINE_LANGUAGE_SOURCE_DIR` to their paths. To pin the fetched
+versions, set `MARLIN_CONTROLLER_GIT_TAG` and `EASY_MACHINE_LANGUAGE_GIT_TAG` to a branch, tag or commit (the default is
+`main`).
 
-## クイックスタート
+## Quick start
 
-次の例は実機へ接続せず、定義・手順をドライランで実行します。
+This example dry-runs the definitions and sequence without connecting to real hardware.
 
 ```sh
 ./build/belt_conveyor_controller --run examples/sequence.asm --config belts.conf
 ```
 
-実機運転の前に、利用ガイドに記載されたポート・軸・移動範囲・エンドストップ・非常停止を
-確認してください。
+Before running real hardware, check the port, axes, travel range, endstops and emergency stop described in the usage
+guide.
 
-## 詳細ドキュメント
+## Documentation
 
-- [利用ガイド](docs/USAGE.md) — 定義/手順ファイル、ASM構文、曲線、CLI、実機運転
-- [開発ガイド](docs/DEVELOPMENT.md) — プロジェクト分担、ビルド、テスト、軌道計画
+- [Usage guide (Japanese)](docs/USAGE.md): definition and sequence files, ASM syntax, curves, CLI, running real hardware
+- [Development guide (Japanese)](docs/DEVELOPMENT.md): how the projects divide the work, build, tests, trajectory planning
 
-## ライセンスと免責事項
+## License and disclaimer
 
-[MIT License](LICENSE)で公開しています。コピー、改変、再配布、商用利用は自由です。
+Released under the [MIT License](LICENSE). You are free to copy, modify, redistribute and use it commercially.
 
-本ソフトウェアは現状有姿（AS IS）で提供され、動作・安全性・特定目的への適合性を含め、
-いかなる保証もありません。利用は**すべて利用者自身の責任**で行ってください。
-作者は、本ソフトウェアの利用または利用不能によって生じたいかなる損害（機器の破損、
-けが、火災、データの損失、第三者への損害などを含む）についても責任を負いません。
+This software is provided "AS IS", without warranty of any kind, including any warranty of operation, safety or
+fitness for a particular purpose. **You use it entirely at your own risk.**
+The author is not liable for any damage arising from the use of, or inability to use, this software (including
+equipment damage, injury, fire, data loss and damage to third parties).
 
-モーターやポンプなどの実機を動かす場合は、可動範囲、配線、電源、非常停止を利用者自身で確認し、
-人や物に危害が及ばない環境で、低速・小さな動作から試してください。
+Before running real hardware such as motors or pumps, check the range of motion, wiring, power supply and emergency
+stop yourself. Start with slow, small movements in an environment where no person or property can be harmed.
