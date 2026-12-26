@@ -2,6 +2,8 @@
 
 [English](README.md) | **日本語**
 
+[![CI](https://github.com/Yukinari-Shibusawa/BeltConveyorController/actions/workflows/ci.yml/badge.svg)](https://github.com/Yukinari-Shibusawa/BeltConveyorController/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE) ![C++17](https://img.shields.io/badge/C%2B%2B-17-00599C.svg)
+
 ## 概要
 
 複数のベルトコンベアを登録し、ASM風の動作手順を検証・実行するC++17アプリケーションです。
@@ -52,6 +54,18 @@ make test
 
 - [利用ガイド](docs/USAGE.md) — 定義/手順ファイル、ASM構文、曲線、CLI、実機運転
 - [開発ガイド](docs/DEVELOPMENT.md) — プロジェクト分担、ビルド、テスト、軌道計画
+
+## 関連プロジェクト
+
+以下のライブラリは単独でも、組み合わせても使えます。
+
+| リポジトリ | 役割 |
+|---|---|
+| [ArduinoController](https://github.com/Yukinari-Shibusawa/ArduinoController) | USBシリアル経由のArduino Uno GPIO出力（デジタル・PWM・サーボ） |
+| [MarlinController](https://github.com/Yukinari-Shibusawa/MarlinController) | MarlinファームウェアのG-codeによるXYZ移動 |
+| **BeltConveyorController** （このリポジトリ） | ベルトコンベアの登録と動作シーケンス |
+| [EasyMachineLanguage](https://github.com/Yukinari-Shibusawa/EasyMachineLanguage) | 機械プログラム用のFOR/IF制御言語 |
+| [MachineCoordinator](https://github.com/Yukinari-Shibusawa/MachineCoordinator) | 上記ライブラリを組み合わせて1台の機械として動かす |
 
 ## ライセンスと免責事項
 
